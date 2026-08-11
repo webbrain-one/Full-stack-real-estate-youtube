@@ -1,5 +1,7 @@
 import { Suspense, useState } from "react";
 import "./App.css";
+import { MantineProvider } from "@mantine/core";
+import "@mantine/core/styles.css";
 import Layout from "./components/Layout/Layout";
 
 import Website from "./pages/Website";
@@ -24,7 +26,10 @@ function App() {
   });
 
   return (
-    <UserDetailContext.Provider value={{ userDetails, setUserDetails }}>
+    <MantineProvider>
+      <UserDetailContext.Provider value={{ userDetails, setUserDetails }}>
+      </UserDetailContext.Provider>
+    </MantineProvider>
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
           <Suspense fallback={<div>Loading...</div>}>
@@ -44,7 +49,8 @@ function App() {
         <ToastContainer />
         <ReactQueryDevtools initialIsOpen={false} />
       </QueryClientProvider>
-    </UserDetailContext.Provider>
+      </UserDetailContext.Provider>
+    </MantineProvider>
   );
 }
 
